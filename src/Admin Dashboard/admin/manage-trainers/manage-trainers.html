@@ -1,0 +1,159 @@
+
+<div class="container">
+
+  <h2>Manage Trainers</h2>
+
+  <!-- Add Trainer Button -->
+  <button type="button"
+          class="add-btn"
+          (click)="showForm = true">
+    Add Trainer
+  </button>
+
+  <!-- Add Trainer Form -->
+  <div *ngIf="showForm" class="form-container">
+
+    <h3>{{ isEditMode ? 'Edit Trainer' : 'Add New Trainer' }}</h3>
+
+    <form [formGroup]="trainerForm"
+          (ngSubmit)="isEditMode ? updateTrainer() : saveTrainer()">
+
+      <label>Trainer Name</label>
+      <input type="text"
+             formControlName="name"
+             placeholder="Enter trainer name">
+
+      <small *ngIf="trainerForm.controls.name.touched &&
+                    trainerForm.controls.name.invalid">
+        Name is required
+      </small>
+
+      <label>Specialization</label>
+      <input type="text"
+             formControlName="specialization"
+             placeholder="Enter specialization">
+
+      <small *ngIf="trainerForm.controls.specialization.touched &&
+                    trainerForm.controls.specialization.invalid">
+        Specialization is required
+      </small>
+
+      <label>Training Center</label>
+      <select formControlName="trainingCenterId">
+        <option value="">Select Training Center</option>
+
+        <option *ngFor="let center of trainingCenters"
+                [value]="center.id">
+          {{ center.name }}
+        </option>
+      </select>
+
+      <small *ngIf="trainerForm.controls.trainingCenterId.touched &&
+                    trainerForm.controls.trainingCenterId.invalid">
+        Please select a training center
+      </small>
+
+      <label>Accreditation Date</label>
+      <input type="date"
+             formControlName="accreditationDate">
+
+      <small *ngIf="trainerForm.controls.accreditationDate.touched &&
+                    trainerForm.controls.accreditationDate.invalid">
+        Accreditation date is required
+      </small>
+
+      <br><br>
+
+      <button type="submit" class="save-btn">
+        {{ isEditMode ? 'Update Trainer' : 'Save Trainer' }}
+      </button>
+
+      <button type="button"
+              class="cancel-btn"
+              (click)="cancelEdit()">
+        Cancel
+      </button>
+
+    </form>
+  </div>
+
+  <!-- Trainers Table -->
+  <h3 class="table-title">Trainers List</h3>
+
+  <div class="table-responsive">
+
+    <table class="trainer-table">
+
+      <thead>
+        <tr>
+          <th>Trainer ID</th>
+          <th>Trainer Name</th>
+          <th>Specialization</th>
+          <th>Accreditation Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let trainer of trainers">
+
+          <td>{{ trainer.trainerId }}</td>
+
+          <td>{{ trainer.name }}</td>
+
+          <td>{{ trainer.specialization }}</td>
+
+          <td>
+            <span [ngClass]="{
+              'active-status': trainer.accreditationStatus === 'Active',
+              'inactive-status': trainer.accreditationStatus === 'Inactive',
+              'withdrawn-status': trainer.accreditationStatus === 'Withdrawn'
+            }">
+              {{ trainer.accreditationStatus }}
+            </span>
+          </td>
+
+          <td>
+            <div class="action-buttons">
+
+              <!-- Edit -->
+              <button type="button"
+                      class="edit-btn"
+                      (click)="editTrainer(trainer)"
+                      [disabled]="trainer.accreditationStatus === 'Withdrawn'">
+                Edit
+              </button>
+
+              <!-- Withdraw -->
+              <button type="button"
+                      class="withdraw-btn"
+                      (click)="withdrawAccreditation(trainer)"
+                      [disabled]="trainer.accreditationStatus === 'Withdrawn'">
+                Withdraw
+              </button>
+
+              <!-- Reactivate -->
+              <button type="button"
+                      *ngIf="trainer.accreditationStatus === 'Withdrawn'"
+                      class="reactivate-btn"
+                      (click)="reactivateAccreditation(trainer)">
+                Reactivate
+              </button>
+
+            </div>
+          </td>
+
+        </tr>
+
+        <tr *ngIf="trainers.length === 0">
+          <td colspan="5">No trainers found</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

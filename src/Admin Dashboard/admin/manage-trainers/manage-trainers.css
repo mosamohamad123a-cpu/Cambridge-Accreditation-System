@@ -1,0 +1,117 @@
+
+.container {
+  padding: 25px;
+}
+
+h2 {
+  color: #263b5e;
+  margin-bottom: 20px;
+}
+
+.table-title {
+  margin-top: 30px;
+  margin-bottom: 15px;
+}
+
+.trainer-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.trainer-table th {
+  background-color: #263b5e;
+  color: white;
+  padding: 14px;
+}
+
+.trainer-table td {
+  padding: 12px;
+  border: 1px solid #ddd;
+}
+
+.trainer-table tbody tr:hover {
+  background-color: #f2f5fa;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  color: white;
+}
+
+.add-btn, .save-btn {
+  background-color: #263b5e;
+}
+
+.edit-btn {
+  background-color: #e9a23b;
+}
+
+.withdraw-btn {
+  background-color: #dc3545;
+}
+
+.reactivate-btn {
+  background-color: #198754;
+}
+
+.cancel-btn {
+  background-color: #6c757d;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.active-status {
+  color: #198754;
+  font-weight: bold;
+}
+
+.inactive-status {
+  color: #777;
+  font-weight: bold;
+}
+
+.withdrawn-status {
+  color: #dc3545;
+  font-weight: bold;
+}
+
+.form-container {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.form-container input,
+.form-container select {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0 15px;
+}
+
+.form-container label {
+  font-weight: bold;
+}
+
+.form-container small {
+  color: red;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
