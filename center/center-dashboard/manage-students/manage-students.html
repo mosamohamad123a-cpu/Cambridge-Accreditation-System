@@ -1,0 +1,120 @@
+<section class="students-page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Training Center Portal</p>
+      <h1>Manage Students</h1>
+    </div>
+
+    @if (centerContext.selectedCenterId() !== null) {
+      <button type="button" class="primary-button" (click)="openAddForm()">
+        Add Student
+      </button>
+    }
+  </header>
+
+  @if (centerContext.selectedCenterId() === null) {
+    <div class="empty-state">
+      <h2>No training center selected</h2>
+      <p>Select a center from the menu to manage its students.</p>
+    </div>
+  } @else {
+    <label class="search-field">
+      <span>Search students by name</span>
+      <input
+        type="search"
+        placeholder="Type a student name..."
+        [value]="searchText()"
+        (input)="setSearch($any($event.target).value)"
+      />
+    </label>
+
+    @if (showForm()) {
+      <form class="student-form" [formGroup]="form" (ngSubmit)="saveStudent()">
+        <h2>{{ editingId() === null ? 'Add Student' : 'Edit Student' }}</h2>
+
+        <label>
+          Full name
+          <input type="text" formControlName="fullName" />
+        </label>
+        @if (form.controls.fullName.touched && form.controls.fullName.hasError('required')) {
+          <p class="error-message">Full name is required.</p>
+        }
+
+        <label>
+          Email
+          <input type="email" formControlName="email" />
+        </label>
+        @if (form.controls.email.touched && form.controls.email.hasError('required')) {
+          <p class="error-message">Email is required.</p>
+        }
+        @if (form.controls.email.touched && form.controls.email.hasError('email')) {
+          <p class="error-message">Enter a valid email address.</p>
+        }
+
+        <label>
+          Phone number
+          <input type="tel" formControlName="phone" />
+        </label>
+        @if (form.controls.phone.touched && form.controls.phone.hasError('required')) {
+          <p class="error-message">Phone number is required.</p>
+        }
+
+        <div class="form-actions">
+          <button type="submit" class="primary-button">
+            {{ editingId() === null ? 'Save Student' : 'Update Student' }}
+          </button>
+          <button type="button" class="secondary-button" (click)="cancelForm()">
+            Cancel
+          </button>
+        </div>
+      </form>
+    }
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Full name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (student of students(); track student.id) {
+            <tr>
+              <td>{{ student.id }}</td>
+              <td>{{ student.fullName }}</td>
+              <td>{{ student.email }}</td>
+              <td>{{ student.phone }}</td>
+              <td class="row-actions">
+                <button
+                  type="button"
+                  class="secondary-button"
+                  (click)="editStudent(student)"
+                >
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  class="danger-button"
+                  (click)="removeStudent(student)"
+                >
+                  Remove
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="empty-row">
+                No students found for this center.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

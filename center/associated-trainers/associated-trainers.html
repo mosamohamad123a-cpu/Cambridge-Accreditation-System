@@ -1,0 +1,100 @@
+
+<div class="trainers-page">
+
+  <div class="page-header">
+    <div>
+      <h2>Associated Trainers</h2>
+      <p>View trainers associated with your training center.</p>
+    </div>
+
+    <div class="readonly-badge">
+      <span class="lock-icon">🔒</span>
+      Read Only
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="info-icon">ℹ️</div>
+    <div>
+      <h4>Trainer Information</h4>
+      <p>
+        This page allows training centers to view their associated trainers
+        and their accreditation status. Accreditation management is handled
+        exclusively by the Admin.
+      </p>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <div>
+      <h3>Trainers List</h3>
+      <p>Trainers associated with your center</p>
+    </div>
+
+    <span class="trainer-count">
+      {{ trainers.length }} Trainers
+    </span>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="trainers.length === 0">
+    <div class="empty-icon">👨‍🏫</div>
+    <h3>No Associated Trainers</h3>
+    <p>
+      There are currently no trainers associated with this training center.
+    </p>
+  </div>
+
+  <!-- Trainers Table -->
+  <div class="table-container" *ngIf="trainers.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>Trainer Name</th>
+          <th>Specialization</th>
+          <th>Accreditation Status</th>
+          <th>Accreditation Date</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let trainer of trainers">
+          <td>
+            <div class="trainer-name">
+              <div class="avatar">
+                {{ trainer.name.charAt(0).toUpperCase() }}
+              </div>
+              <span>{{ trainer.name }}</span>
+            </div>
+          </td>
+
+          <td>{{ trainer.specialization }}</td>
+
+          <td>
+            <span
+              class="status"
+              [ngClass]="{
+                'active': trainer.status === 'Active',
+                'inactive': trainer.status === 'Inactive'
+              }">
+              {{ trainer.status }}
+            </span>
+          </td>
+
+          <td>
+            {{ trainer.accreditationDate || 'Not Available' }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer-note">
+    <span>🔒</span>
+    <p>
+      Only Admin users can add, edit, withdraw trainers or manage accreditation.
+    </p>
+  </div>
+
+</div>
+

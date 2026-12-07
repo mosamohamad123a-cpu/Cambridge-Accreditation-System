@@ -1,0 +1,66 @@
+
+<div class="center-container">
+
+  <aside class="sidebar">
+
+    <h2>Training Center</h2>
+
+    <div class="center-selector">
+
+      <label for="centerSelect">
+        Select Training Center:
+      </label>
+
+      <select
+  id="centerSelect"
+  [ngModel]="selectedCenterId"
+  (ngModelChange)="onCenterChange($event)">
+
+  @for (center of centers(); track center.id) {
+    <option [ngValue]="center.id">
+      {{ center.name }}
+    </option>
+  }
+
+</select>
+
+    </div>
+
+    <nav>
+
+      <a
+        routerLink="/center"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{exact: true}">
+        Dashboard
+      </a>
+
+      <a
+        routerLink="/center/students"
+        routerLinkActive="active">
+        Manage Students
+      </a>
+
+      <a
+        routerLink="/center/courses"
+        routerLinkActive="active">
+        Manage Courses
+      </a>
+
+      <a
+        routerLink="/center/trainers"
+        routerLinkActive="active">
+        Associated Trainers
+      </a>
+
+    </nav>
+
+  </aside>
+
+  <main class="content">
+
+    <router-outlet></router-outlet>
+
+  </main>
+
+</div>

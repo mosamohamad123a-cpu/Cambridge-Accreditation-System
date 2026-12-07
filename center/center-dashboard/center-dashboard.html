@@ -1,0 +1,50 @@
+@if (center(); as selectedCenter) {
+  <section class="dashboard">
+    <header class="page-header">
+      <p class="eyebrow">Training Center Portal</p>
+      <h1>{{ selectedCenter.name }}</h1>
+      <p class="location">{{ selectedCenter.location }}</p>
+    </header>
+
+    <section class="center-card">
+      <h2>Center information</h2>
+      <p>{{ selectedCenter.description }}</p>
+
+      <dl class="details">
+        <div>
+          <dt>Accreditation status</dt>
+          <dd>{{ selectedCenter.accreditationStatus }}</dd>
+        </div>
+        <div>
+          <dt>Accreditation date</dt>
+          <dd>{{ selectedCenter.accreditationDate }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="summary-grid" aria-label="Center summary">
+      <article class="summary-card">
+        <span>Total students</span>
+        <strong>{{ studentCount() }}</strong>
+        <a routerLink="/center/students">Manage students</a>
+      </article>
+
+      <article class="summary-card">
+        <span>Total courses</span>
+        <strong>{{ courseCount() }}</strong>
+        <a routerLink="/center/courses">Manage courses</a>
+      </article>
+
+      <article class="summary-card">
+        <span>Associated trainers</span>
+        <strong>{{ trainerCount() }}</strong>
+        <a routerLink="/center/trainers">View trainers</a>
+      </article>
+    </section>
+  </section>
+} @else {
+  <section class="empty-state">
+    <h1>No training center selected</h1>
+    <p>Select a center from the menu to view its dashboard.</p>
+  </section>
+}
